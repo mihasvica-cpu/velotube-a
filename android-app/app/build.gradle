@@ -1,0 +1,27 @@
+plugins {
+    id 'com.android.application'
+}
+
+def rawApiBase = (project.findProperty('API_BASE_URL') ?: 'https://example.com').toString().trim()
+if (rawApiBase.endsWith('/')) {
+    rawApiBase = rawApiBase.substring(0, rawApiBase.length() - 1)
+}
+def escapedApiBase = rawApiBase.replace('\\', '\\\\').replace('"', '\\"')
+
+android {
+    namespace 'com.velotube.app'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.velotube.app'
+        minSdk 23
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+        buildConfigField 'String', 'API_BASE_URL', '"' + escapedApiBase + '"'
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+}
